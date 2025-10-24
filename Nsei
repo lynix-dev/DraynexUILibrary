@@ -1,0 +1,102 @@
+--[[
+    Draynex UI Library (Base)
+    Feita por @uniquadev | Base criada com LocalMaze GUI Creator
+]]
+
+local Draynex = {}
+Draynex.__index = Draynex
+
+-- Função para criar a janela principal
+function Draynex:CreateWindow(title)
+    title = title or "Draynex Hub Cheats"
+
+    local CollectionService = game:GetService("CollectionService")
+    local player = game:GetService("Players").LocalPlayer
+    local PlayerGui = player:WaitForChild("PlayerGui")
+
+    -- ScreenGui
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    ScreenGui.Parent = PlayerGui
+    CollectionService:AddTag(ScreenGui, "main")
+
+    -- Frame principal
+    local Frame = Instance.new("Frame")
+    Frame.Size = UDim2.new(0, 332, 0, 194)
+    Frame.Position = UDim2.new(0, 186, 0, -2)
+    Frame.BackgroundColor3 = Color3.fromRGB(59, 59, 59)
+    Frame.BorderSizePixel = 0
+    Frame.Parent = ScreenGui
+
+    local corner = Instance.new("UICorner", Frame)
+    corner.CornerRadius = UDim.new(0, 2)
+
+    local stroke = Instance.new("UIStroke", Frame)
+
+    local gradient = Instance.new("UIGradient", Frame)
+    gradient.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(127,127,127)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(255,255,255))
+    }
+
+    -- Topbar
+    local topbar = Instance.new("Frame")
+    topbar.Size = UDim2.new(0, 332, 0, 24)
+    topbar.BackgroundColor3 = Color3.fromRGB(151,10,217)
+    topbar.BorderSizePixel = 0
+    topbar.Parent = Frame
+
+    local topcorner = Instance.new("UICorner", topbar)
+    topcorner.CornerRadius = UDim.new(0,2)
+
+    local topgrad = Instance.new("UIGradient", topbar)
+    topgrad.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(255,255,255)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(118,118,118))
+    }
+
+    -- Botão Fechar
+    local close = Instance.new("TextButton")
+    close.Text = "X"
+    close.Size = UDim2.new(0, 16, 0, 18)
+    close.Position = UDim2.new(0, 314, 0, 2)
+    close.BackgroundTransparency = 1
+    close.TextColor3 = Color3.fromRGB(255,255,255)
+    close.Parent = Frame
+    close.MouseButton1Click:Connect(function()
+        ScreenGui:Destroy()
+    end)
+
+    -- Botão Minimizar
+    local minimize = Instance.new("TextButton")
+    minimize.Text = "—"
+    minimize.Size = UDim2.new(0, 18, 0, 18)
+    minimize.Position = UDim2.new(0, 294, 0, 2)
+    minimize.BackgroundTransparency = 1
+    minimize.TextColor3 = Color3.fromRGB(255,255,255)
+    minimize.TextSize = 9
+    minimize.Font = Enum.Font.Arial
+    minimize.Parent = Frame
+
+    -- Label do título
+    local titleLabel = Instance.new("TextLabel")
+    titleLabel.Text = title
+    titleLabel.Size = UDim2.new(0, 108, 0, 16)
+    titleLabel.Position = UDim2.new(0,4,0,4)
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.TextColor3 = Color3.fromRGB(255,255,255)
+    titleLabel.Font = Enum.Font.ArialBold
+    titleLabel.TextSize = 11
+    titleLabel.Parent = Frame
+
+    return {
+        ScreenGui = ScreenGui,
+        Frame = Frame,
+        Topbar = topbar,
+        CloseButton = close,
+        MinimizeButton = minimize,
+        TitleLabel = titleLabel
+    }
+end
+
+return setmetatable({}, Draynex)
